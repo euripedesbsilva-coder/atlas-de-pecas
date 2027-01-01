@@ -1,6 +1,8 @@
-# Atlas de Peças — Quebra-Cabeça de Cidades Turísticas
+# Atlas de Peças — Quebra-Cabeça de Cidades, Animais, Pássaros e Vida Marinha
 
-Jogo interativo de quebra-cabeça com 6 fotografias exclusivas de cidades turísticas (**Rio de Janeiro**, **Paris**, **Santorini**, **Tóquio**, **Veneza** e **Nova York**), quatro níveis de dificuldade (`12`, `24`, `54` e `96` peças), modo **Rotação 90°**, encaixe magnético duplo, prévia, filtro de bordas, organização automática, dicas visuais, áudio sintetizado e opção para enviar sua própria foto.
+Jogue online: https://euripedesbsilva-coder.github.io/atlas-de-pecas/
+
+Jogo interativo de quebra-cabeça com quatro coleções de 6 cenários cada: **Cidades** (Rio de Janeiro, Paris, Santorini, Tóquio, Veneza e Nova York), **Animais da Natureza** (leão, elefante, girafa, tigre, urso-pardo e raposa-vermelha), **Pássaros** (arara-azul, tucano, flamingos, coruja, pinguins e beija-flor) e **Vida Marinha** (tartaruga-marinha, golfinhos, baleia-jubarte, cavalo-marinho, polvo e recife de corais). Quatro níveis de dificuldade (`12`, `24`, `54` e `96` peças), modo **Rotação 90°**, encaixe magnético duplo, prévia, filtro de bordas, organização automática, dicas visuais, áudio sintetizado e opção para enviar sua própria foto. Créditos das fotos da natureza em [CREDITOS.md](CREDITOS.md).
 
 ## Como abrir e jogar
 

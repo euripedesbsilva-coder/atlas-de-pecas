@@ -51,6 +51,44 @@ const CITIES = [
   },
 ];
 
+const ANIMALS = [
+  { id:'leao', name:'Leão', country:'Savana Africana', image:'images/leao.jpg', tagline:'O rei da savana descansando na grama dourada ao entardecer.', fact:'O rugido de um leão pode ser ouvido a até oito quilômetros de distância na savana.' },
+  { id:'elefante', name:'Elefante', country:'Savana Africana', image:'images/elefante.jpg', tagline:'O maior animal terrestre caminhando entre as acácias.', fact:'Os elefantes se comunicam por vibrações no solo que sentem com os pés, mesmo a quilômetros de distância.' },
+  { id:'girafa', name:'Girafa', country:'Savana Africana', image:'images/girafa.jpg', tagline:'Pescoços longos alcançando as folhas mais altas das árvores.', fact:'Apesar do pescoço enorme, a girafa tem apenas sete vértebras cervicais, o mesmo número que os humanos.' },
+  { id:'tigre', name:'Tigre', country:'Florestas da Ásia', image:'images/tigre.jpg', tagline:'Listras laranja e pretas escondidas entre a vegetação.', fact:'Cada tigre tem um padrão de listras único, como uma impressão digital.' },
+  { id:'urso', name:'Urso-pardo', country:'Montanhas e Florestas', image:'images/urso.jpg', tagline:'Força e calma nas florestas frias do hemisfério norte.', fact:'Durante a hibernação, o coração do urso-pardo pode bater menos de dez vezes por minuto.' },
+  { id:'raposa', name:'Raposa-vermelha', country:'Campos e Florestas', image:'images/raposa.jpg', tagline:'Orelhas atentas e cauda cheia de pelos no campo aberto.', fact:'A raposa-vermelha usa o campo magnético da Terra para caçar presas escondidas sob a neve.' },
+];
+
+const BIRDS = [
+  { id:'arara_azul', name:'Arara-azul', country:'Pantanal, Brasil', image:'images/arara_azul.jpg', tagline:'Azul intenso sobrevoando as palmeiras do Pantanal.', fact:'A arara-azul é a maior arara do mundo e pode viver mais de cinquenta anos.' },
+  { id:'tucano', name:'Tucano', country:'Florestas Tropicais', image:'images/tucano.jpg', tagline:'Bico colorido e olhar curioso entre as folhas verdes.', fact:'O bico do tucano é leve, feito de queratina com estrutura esponjosa por dentro.' },
+  { id:'flamingo', name:'Flamingos', country:'Lagoas Salgadas', image:'images/flamingo.jpg', tagline:'Um bando rosa refletido nas águas rasas da lagoa.', fact:'A cor rosa dos flamingos vem dos pigmentos dos pequenos crustáceos e algas que eles comem.' },
+  { id:'coruja', name:'Coruja', country:'Florestas', image:'images/coruja.jpg', tagline:'Olhos grandes e voo silencioso na penumbra da mata.', fact:'As penas das asas da coruja abafam o som do voo, permitindo caçar sem ser ouvida.' },
+  { id:'pinguim', name:'Pinguins', country:'Antártida', image:'images/pinguim.jpg', tagline:'Fraques pretos e brancos marchando sobre o gelo.', fact:'Os pinguins-imperadores machos equilibram o ovo nos pés durante o inverno antártico.' },
+  { id:'beija_flor', name:'Beija-flor', country:'Jardins Tropicais', image:'images/beija_flor.jpg', tagline:'Asas velozes pairando diante da flor em busca de néctar.', fact:'O beija-flor é a única ave que consegue voar para trás.' },
+];
+
+const MARINE = [
+  { id:'tartaruga_marinha', name:'Tartaruga-marinha', country:'Recifes Tropicais', image:'images/tartaruga_marinha.jpg', tagline:'Nado tranquilo sobre os corais em águas cristalinas.', fact:'As tartarugas-marinhas voltam para desovar na mesma praia onde nasceram, décadas depois.' },
+  { id:'golfinho', name:'Golfinhos', country:'Oceanos', image:'images/golfinho.jpg', tagline:'Saltos sincronizados cortando a superfície do mar azul.', fact:'Cada golfinho tem um assobio próprio, como um nome, que os outros reconhecem.' },
+  { id:'baleia_jubarte', name:'Baleia-jubarte', country:'Oceanos', image:'images/baleia_jubarte.jpg', tagline:'O salto gigante que levanta toneladas de água e espuma.', fact:'O canto da baleia-jubarte pode durar horas e viajar por milhares de quilômetros no oceano.' },
+  { id:'cavalo_marinho', name:'Cavalo-marinho', country:'Recifes e Manguezais', image:'images/cavalo_marinho.jpg', tagline:'Pequeno e delicado, agarrado às algas com a cauda.', fact:'No cavalo-marinho, é o macho que carrega os filhotes numa bolsa até nascerem.' },
+  { id:'polvo', name:'Polvo', country:'Fundos Rochosos', image:'images/polvo.jpg', tagline:'Oito braços e camuflagem perfeita entre as pedras.', fact:'O polvo tem três corações e sangue azul.' },
+  { id:'recife_de_corais', name:'Recife de Corais', country:'Mar Tropical', image:'images/recife_de_corais.jpg', tagline:'Um jardim submarino cheio de peixes coloridos.', fact:'Os recifes de corais abrigam cerca de um quarto de todas as espécies marinhas.' },
+];
+
+const CATEGORIES = [
+  { id:'cidades', label:'Cidades', items:CITIES },
+  { id:'animais', label:'Animais da Natureza', items:ANIMALS },
+  { id:'passaros', label:'Pássaros', items:BIRDS },
+  { id:'marinha', label:'Vida Marinha', items:MARINE },
+];
+
+function currentCategory() {
+  return CATEGORIES.find((c) => c.id === state.categoryId) || CATEGORIES[0];
+}
+
 const DIFFICULTY_ORDER = ['easy', 'medium', 'hard', 'master'];
 
 const DIFFICULTIES = {
@@ -398,6 +436,7 @@ const dom = {
   galleryView: document.getElementById('gallery-view'),
   gameView: document.getElementById('game-view'),
   citiesGrid: document.getElementById('cities-grid'),
+  categoryTabs: Array.from(document.querySelectorAll('.category-tab')),
   diffButtons: Array.from(document.querySelectorAll('.diff-btn')),
   rotationToggle: document.getElementById('rotation-toggle'),
   customPhotoInput: document.getElementById('custom-photo-input'),
@@ -446,6 +485,7 @@ const state = {
   screen: 'gallery',
   difficultyId: 'medium',
   rotationMode: false,
+  categoryId: 'cidades',
   activeCity: CITIES[0],
   isCustomPhoto: false,
   customObjectUrl: null,
@@ -557,7 +597,7 @@ function renderGallery() {
   dom.citiesGrid.innerHTML = '';
   const diff = DIFFICULTIES[state.difficultyId];
 
-  CITIES.forEach((city) => {
+  currentCategory().items.forEach((city) => {
     const record = Storage.getRecord(city.id, diff.id);
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -601,6 +641,18 @@ function setDifficulty(diffId) {
     btn.classList.toggle('is-active', active);
     btn.setAttribute('aria-pressed', String(active));
   });
+  renderGallery();
+}
+
+function setCategory(categoryId) {
+  if (!CATEGORIES.some((c) => c.id === categoryId)) return;
+  state.categoryId = categoryId;
+  dom.categoryTabs.forEach((btn) => {
+    const active = btn.dataset.category === categoryId;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+  dom.citiesGrid.setAttribute('aria-label', `Escolha um cenário de ${currentCategory().label}`);
   renderGallery();
 }
 
@@ -1102,7 +1154,7 @@ async function startCityGame(city, isCustom = false) {
     updateProgressUI();
     ensureLoop();
   } catch {
-    showToast('Não foi possível carregar a imagem desta cidade.');
+    showToast('Não foi possível carregar a imagem deste cenário.');
   }
 }
 
@@ -1832,6 +1884,10 @@ function bindEvents() {
     btn.addEventListener('click', () => setDifficulty(btn.dataset.difficulty));
   });
 
+  dom.categoryTabs.forEach((btn) => {
+    btn.addEventListener('click', () => setCategory(btn.dataset.category));
+  });
+
   dom.rotationToggle.addEventListener('click', () => {
     state.rotationMode = !state.rotationMode;
     dom.rotationToggle.classList.toggle('is-active', state.rotationMode);
@@ -1894,8 +1950,9 @@ function bindEvents() {
   dom.btnVictoryGallery.addEventListener('click', returnToGallery);
 
   dom.btnNextCity.addEventListener('click', () => {
-    const idx = CITIES.findIndex((c) => c.id === state.activeCity.id);
-    const next = CITIES[(idx + 1) % CITIES.length];
+    const items = currentCategory().items;
+    const idx = items.findIndex((c) => c.id === state.activeCity.id);
+    const next = items[(idx + 1) % items.length];
     startCityGame(next, false);
   });
   dom.btnNextDifficulty.addEventListener('click', () => {
